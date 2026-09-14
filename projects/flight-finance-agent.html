@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="国际机票财务月报 Agent 项目详情，李聪个人作品集。">
+  <meta name="description" content="国际机票财务月报 Agent：固定脚本自动出报、ReAct 自主分析、主分析与复核双 Agent 协作，以及有限补查和结论溯源。李聪个人作品集。">
   <meta name="theme-color" content="#f4eff7">
   <link rel="icon" href="/assets/favicon-CMqHECk7.svg" type="image/svg+xml">
   <title>国际机票财务月报 Agent | 李聪</title>
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="/assets/script-CgPgJB0-.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/script-CiKt0f8q.css">
-  <link rel="stylesheet" crossorigin href="/assets/finance-CeRHI8kl.css">
+  <link rel="stylesheet" crossorigin href="/assets/finance-3GsCC-nd.css">
 </head>
 <body class="case-body finance-case-body">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -26,7 +26,7 @@
       <div class="finance-hero-copy reveal">
         <p class="finance-kicker">去哪儿旅行 / AI PRODUCT</p>
         <h1>国际机票<br>财务月报 Agent</h1>
-        <p class="finance-hero-intro">将人工 1 至 2 天的月报工作压缩到约 10 分钟，并沉淀为可被其他业务复用的完整出报链路。</p>
+        <p class="finance-hero-intro">先用固定脚本完成月报出报，再通过双 Agent 协作实现指标分析、复核补查与结论溯源。</p>
       </div>
 
       <figure class="finance-hero-media reveal" data-reveal-delay="1">
@@ -37,113 +37,205 @@
       </figure>
     </section>
 
-    <section class="finance-outcomes reveal" aria-label="项目核心结果">
+    <section class="finance-outcomes reveal" aria-label="固定月报已交付结果">
       <article class="finance-outcome finance-outcome-primary">
-        <span>出报效率</span>
+        <span>固定月报出报效率</span>
         <strong>1 至 2 天<br>缩短到约 10 分钟</strong>
       </article>
       <article class="finance-outcome">
-        <span>月报端到端取数核验</span>
+        <span>已核验的固定月报取数范围</span>
         <strong>连续 4 个月<br>准确率 100%</strong>
       </article>
       <article class="finance-outcome">
-        <span>方案复用</span>
+        <span>固定出报方案复用</span>
         <strong>国内机票正在复用<br>整套出报链路</strong>
       </article>
     </section>
 
     <section class="finance-context reveal">
       <div>
-        <h2>难点不是让 AI 出一张报表，而是同时保证稳定与灵活。</h2>
+        <h2>从减轻出报压力，到解释指标变化。</h2>
       </div>
-      <p>固定月报需要严格遵循已验收模板和指标口径，临时业务问题又要求系统能够自主分析。单一 Workflow 不够灵活，单一 Agent 又难以保证稳定交付，因此我设计了双链路方案。</p>
+      <p>财务先需要准确、稳定地拿到月报，再追问“本月加价为什么下降”。我将项目分两阶段交付：先固化 SQL、计算与校验脚本，实现自动出报；再支持开放式问题，让 Agent 根据中间结果选择分析维度，通过复核补查与证据关联完成分析闭环。</p>
     </section>
 
     <section class="finance-decision reveal">
       <header class="finance-section-heading">
-        <h2>Workflow + 动态 Agent 双链路</h2>
-        <p>固定任务走验收链路，临时问题走自主分析链路，两者共享同一套数据口径和安全保障。</p>
+        <h2>两阶段交付，各自明确输出。</h2>
+        <p>固定月报提供可靠的分析起点，动态分析沿用当前月报的范围、版本和指标口径。</p>
       </header>
 
-      <div class="finance-flow-entry" aria-label="双链路共同入口">
-        <span>业务请求</span>
-        <strong>固定月报出报，或临时财务分析</strong>
-        <p>先识别任务类型，再进入对应链路。</p>
-      </div>
-
-      <div class="finance-flow-split" aria-hidden="true">
-        <span>稳定交付</span>
-        <strong>任务分流</strong>
-        <span>灵活分析</span>
-      </div>
-
-      <div class="finance-dual-track">
+      <div class="finance-dual-track finance-delivery-tracks">
         <article class="finance-track finance-track-fixed">
           <div class="finance-track-heading">
-            <span>固定月报</span>
-            <h3>Workflow 保证稳定出报</h3>
-            <p>调用已验收模板，按固定顺序执行并完成结果勾稽。</p>
+            <span>第一阶段 / 固定出报</span>
+            <h3>脚本执行固定规则</h3>
+            <p>模型串联工具链，SQL、计算、校验与模板回填按已确认规则执行。</p>
           </div>
           <ol class="finance-track-steps">
             <li>参数确认</li>
-            <li>固定 Prompt</li>
-            <li>QBI 取数</li>
+            <li>固定 SQL 取数</li>
+            <li>计算与调整</li>
             <li>Excel 回填</li>
             <li>结果勾稽</li>
-            <li>上传交付</li>
+            <li>月报交付</li>
           </ol>
         </article>
 
         <article class="finance-track finance-track-dynamic">
           <div class="finance-track-heading">
-            <span>临时问题</span>
-            <h3>动态 Agent 自主规划分析</h3>
-            <p>基于字段字典、指标口径和表关系理解问题并组织分析。</p>
+            <span>第二阶段 / 动态分析</span>
+            <h3>围绕月报继续追问</h3>
+            <p>财务提出“为什么变化”，主分析 Agent 自主选维度、取数计算，并根据结果继续下钻。</p>
           </div>
           <ol class="finance-track-steps">
-            <li>解析问题</li>
-            <li>加载出数工具</li>
-            <li>规划分析</li>
-            <li>生成 SQL</li>
-            <li>调用 QBI</li>
-            <li>输出表格与结论</li>
+            <li>理解业务问题</li>
+            <li>选择分析维度</li>
+            <li>取数与计算</li>
+            <li>观察中间结果</li>
+            <li>继续验证解释</li>
+            <li>提交结论与依据</li>
           </ol>
         </article>
       </div>
 
-      <div class="finance-guardrails" aria-label="双链路共同保障">
-        <strong>共同保障</strong>
-        <span>数据权限</span>
-        <span>异常拦截</span>
-        <span>人工重试</span>
+      <p class="finance-section-note">固定出报交付 Excel 月报；动态分析通过主分析与复核双 Agent 协作，交付指标解释及可追溯的依据。</p>
+    </section>
+
+    <section class="finance-analysis-section reveal" id="dynamic-analysis" aria-labelledby="dynamic-analysis-title">
+      <header class="finance-section-heading">
+        <h2 id="dynamic-analysis-title">自主分析，复核后再交付。</h2>
+        <p>主分析 Agent 首次就承担充分分析的任务。复核 Agent 对照业务标准，检查是否过早结束、是否遗漏关键因素，以及解释是否有依据。</p>
+      </header>
+
+      <figure class="finance-agent-diagram" aria-labelledby="agent-flow-caption">
+        <figcaption id="agent-flow-caption">主分析与复核双 Agent 协作流程</figcaption>
+        <div class="finance-agent-entry"><strong>财务问题 + 当前月报上下文</strong><span>比较月份、站点、指标口径、可用数据与工具</span></div>
+        <div class="finance-down-arrow" aria-hidden="true">↓</div>
+        <div class="finance-agent-pair">
+          <article class="finance-agent-node">
+            <h3>主分析 Agent</h3>
+            <p>以 ReAct 方式自主规划并执行。</p>
+            <ol class="finance-react-steps">
+              <li>选择维度与下一步动作</li>
+              <li>调用工具取数、计算</li>
+              <li>观察结果，验证解释</li>
+            </ol>
+            <p class="finance-inner-loop">↶ 证据不足时调整方向，继续分析</p>
+            <strong class="finance-node-output">提交：结论、依据与未解决问题</strong>
+          </article>
+          <span class="finance-agent-arrow" aria-hidden="true">→</span>
+          <article class="finance-agent-node finance-review-node">
+            <h3>复核 Agent</h3>
+            <p>读取原始问题、分析步骤和实际证据。</p>
+            <ul class="finance-review-points">
+              <li>是否真正回答业务问题</li>
+              <li>口径、金额与重要构成是否完整</li>
+              <li>结论是否得到证据支持</li>
+            </ul>
+            <p class="finance-inner-loop">金额计算与勾稽由程序校验</p>
+            <strong class="finance-node-output">返回：通过、补查或当前无法完成</strong>
+          </article>
+        </div>
+        <div class="finance-review-feedback"><span aria-hidden="true">↶</span><div><strong>关键缺口才返回主分析 Agent</strong><p>说明缺什么、补什么，以及满足什么条件才算完成。</p></div></div>
+        <div class="finance-review-exits">
+          <div><span>通过且必要校验通过</span><strong>交付结论与依据</strong></div>
+          <div><span>数据不足、无进展或达到限制</span><strong>交付已确认发现，保留待确认项</strong></div>
+        </div>
+      </figure>
+
+      <div class="finance-loop-policy">
+        <div><span>初次分析之后</span><strong>最多 5 轮补查</strong><p>参考财务逐步追问的分析方式，设置补查上限，控制耗时与成本。</p></div>
+        <ul>
+          <li>达到标准即可结束，不必跑满五轮。</li>
+          <li>总耗时、模型与工具调用预算贯穿整个任务。</li>
+          <li>停止不等于通过，关键校验失败的结论不予采信。</li>
+        </ul>
+      </div>
+      <p class="finance-section-note">一轮补查指接收一组复核意见、执行并重新提交，期间可以多次下钻。初稿加五轮补查最多形成六个版本，轮次不与业务层级一一对应。</p>
+
+      <details class="finance-disclosure">
+        <summary>复核依据：六项业务验收标准</summary>
+        <div class="finance-criteria-grid">
+          <article><h3>分析口径正确</h3><p>月份、站点、指标定义与当前月报一致，区分加价和营销让利等子类。</p></article>
+          <article><h3>数据与计算正确</h3><p>两个期间的金额都核对，同层分项能够加回总额，差额计算正确。</p></article>
+          <article><h3>回答核心问题</h3><p>在数据支持的范围内解释直接影响因素，避免只复述波动或定位位置。</p></article>
+          <article><h3>重要影响无遗漏</h3><p>说明主要变化、增长抵消项，以及调整和未归属部分。</p></article>
+          <article><h3>结论有证据</h3><p>每条关键解释有对应数据，不把相关性或猜测写成已证实原因。</p></article>
+          <article><h3>依据可复核</h3><p>可查看范围、来源和计算结果，明确缺失证据与未确认解释。</p></article>
+        </div>
+        <p class="finance-section-note">复核围绕业务问题和证据是否充分判断；查到订单层或跑满五轮都不是通过条件。</p>
+      </details>
+    </section>
+
+    <section class="finance-analysis-section reveal" id="analysis-example" aria-labelledby="analysis-example-title">
+      <header class="finance-section-heading">
+        <h2 id="analysis-example-title">从波动定位，走到证据验证。</h2>
+        <p>财务只问：“本月加价为什么环比下降？”Agent 根据中间结果选择方向，财务无需预先指定航司或提出假设。</p>
+      </header>
+      <p class="finance-example-label">说明性示例：以下金额用于展示分析与补查流程，不作为项目成效统计。</p>
+      <figure class="finance-example-path">
+        <ol>
+          <li><span>月报变化</span><strong>200 → 170 万元</strong><p>确认总降幅为 30 万元。</p></li>
+          <li><span>供应端比较</span><strong>国际 OTA −28 万元</strong><p>下降集中，优先分析。</p></li>
+          <li><span>航司比较</span><strong>A 航司 −22 万元</strong><p>识别主要影响航司。</p></li>
+          <li><span>航程类型</span><strong>往返包 −18 万元</strong><p>继续聚焦变化业务。</p></li>
+          <li><span>订单明细核对</span><strong>关联订单记录</strong><p>核对业务量、加价与调整，验证直接影响因素。</p></li>
+        </ol>
+        <figcaption>这是一条可能的路径，可换维度、跳层或提前结束；各层存在包含关系，降幅不能跨层相加。</figcaption>
+      </figure>
+
+      <div class="finance-analysis-comparison">
+        <article><span>单 Agent 提前结束时</span><h3>找到下降位置，解释仍不充分。</h3><p>“下降主要来自 A 航司，集中在往返包业务。”</p><p>财务仍需追问：是业务量减少、加价水平下降，还是调整项变化？</p></article>
+        <article><span>双 Agent 内部复核</span><h3>把关键追问放到内部复核。</h3><p>复核指出证据缺口，主分析继续验证业务量、加价水平与调整项，并核对关联明细。</p><p>有充分依据则交付；无法验证的经营原因明确保留。</p></article>
       </div>
 
-      <div class="finance-flow-output">
-        <span>统一输出</span>
-        <strong>月报文件、分析数据表与业务结论</strong>
-      </div>
+      <details class="finance-disclosure">
+        <summary>展开示例：补查后如何形成结论</summary>
+        <p class="finance-section-note">分析按相同月份范围和指标口径核对订单明细、航司级加价与净航段，避免口径差异被误判为业务变化。</p>
+        <div class="finance-example-findings">
+          <article><h3>A 航司：业务规模变化</h3><p>净航段从 12 万段降至 9.8 万段，平均每净航段加价保持 10 元，加价从 120 万元降至 98 万元，减少 22 万元。</p></article>
+          <article><h3>B 航司：平均加价变化</h3><p>净航段保持 2.5 万段，平均每净航段加价从 10 元降至 6.8 元，加价从 25 万元降至 17 万元，减少 8 万元。</p></article>
+        </div>
+        <p>国际 OTA 其他航司增长 2 万元，其他供应端减少 2 万元，全部构成合计减少 30 万元。示例中，经完整范围的订单汇总和月报核对后，一轮补查即可结束。</p>
+        <p class="finance-section-note">示例中的证据支持直接变化因素，不能据此断言市场需求或航司政策发生变化。复核检查的是解释是否充分、证据是否完整，而不是要求每次查到最底层。</p>
+      </details>
+    </section>
+
+    <section class="finance-analysis-section reveal" id="conclusion-evidence" aria-labelledby="conclusion-evidence-title">
+      <header class="finance-section-heading">
+        <h2 id="conclusion-evidence-title">让财务能从结论找到依据。</h2>
+        <p>每条结论关联到同一任务中的月报版本、数据范围、查询结果、计算及复核记录，财务可在月报页面点击“查看依据”。</p>
+      </header>
+      <ol class="finance-evidence-chain" aria-label="结论溯源关系">
+        <li><strong>分析结论</strong><span>解释了什么变化</span></li>
+        <li><strong>来源与口径</strong><span>月份、筛选范围、月报版本</span></li>
+        <li><strong>数据与计算</strong><span>结果快照、明细及计算依据</span></li>
+        <li><strong>复核记录</strong><span>检查结果、补查与未解决项</span></li>
+      </ol>
+      <p class="finance-section-note">运行日志用于排查调用过程，财务页面展示整理后的业务依据，并关联结果快照、补查过程和复核记录。</p>
     </section>
 
     <section class="finance-ownership reveal">
       <header class="finance-section-heading">
-        <h2>从业务调研到正式交付，全流程主导</h2>
-        <p>我的工作不止于方案设计，还包括数据规则、合规接入、效果验证、培训和交付。</p>
+        <h2>把财务分析习惯转成工具与规则。</h2>
+        <p>基于 QNova 平台能力，承担需求拆解、提示词设计、取数与计算逻辑、整体框架搭建及数据验收，交付固定出报与动态分析链路。</p>
       </header>
 
       <div class="finance-ownership-grid">
         <article class="finance-ownership-main">
-          <span>发现与定义</span>
-          <h3>从业务流程中找到真正适合 AI 的切入点</h3>
-          <p>开展业务调研与可行性评估，拆解月报流程、指标口径、输入数据和交付要求，明确固定出报与动态分析两类目标。</p>
+          <span>业务定义与工具实现</span>
+          <h3>明确数据怎么取、金额怎么算、结果怎么验。</h3>
+          <p>梳理月报流程、指标口径、字段映射和收益分类，编写取数、计算与校验逻辑，设计提示词及整体流程，并使用财务数据验收。</p>
         </article>
         <article>
-          <span>方案与验证</span>
-          <h3>设计双链路并推动 Demo 验证</h3>
-          <p>完成产品方案、数据与规则梳理、字段映射、异常机制设计和多轮效果迭代。</p>
+          <span>动态分析与复核编排</span>
+          <h3>定义复核职责与停止边界。</h3>
+          <p>将关键追问转成复核标准，实现结构化补查意见回传、五轮上限、无进展停止和结论溯源，让主分析与复核形成闭环。</p>
         </article>
         <article>
           <span>上线与交付</span>
-          <h3>把可用 Demo 推进为合规工具</h3>
+          <h3>推进两阶段能力交付。</h3>
           <p>完成 QNova 平台合规接入、业务培训、连续核验和正式交付，支持财务自主使用。</p>
         </article>
       </div>
@@ -151,12 +243,12 @@
 
     <section class="finance-proof reveal">
       <div class="finance-proof-copy">
-        <h2>结果不止是更快，还要可验证、可使用、可复用。</h2>
-        <p>单次出报约 10 分钟，成本低于 1 元。连续 4 个月的月报端到端取数核验准确率为 100%，这一结果限定于已核验的月报范围。完成平台合规接入和业务交付后，国内机票正在复用整套 Agent 出报链路。</p>
+        <h2>出报提效，分析过程可复核。</h2>
+        <p>固定月报单次出报约 10 分钟，成本低于 1 元；连续 4 个月端到端取数核验准确率为 100%，限定于已核验的固定月报范围。国内机票正在复用出报链路。动态分析通过内部复核承接关键追问，并将结论与数据依据关联，支持财务查看和复核。</p>
       </div>
       <div class="finance-proof-summary">
         <p><span>效率</span><strong>1 至 2 天缩短到约 10 分钟</strong></p>
-        <p><span>可信度</span><strong>连续 4 个月月报端到端核验</strong></p>
+        <p><span>核验范围</span><strong>连续 4 个月固定月报取数</strong></p>
         <p><span>复用性</span><strong>国内机票复用整套链路</strong></p>
       </div>
     </section>
