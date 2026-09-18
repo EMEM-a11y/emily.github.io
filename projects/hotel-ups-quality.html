@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="酒店 UPS 工单质检自动化项目详情，李聪个人作品集。">
+  <meta name="description" content="酒店 UPS 工单质检自动化：将单条约 40 分钟的人工质检转成 Context Pack、五级判断与持续调优链路。">
   <meta name="theme-color" content="#f4eff7">
+  <link rel="icon" href="/assets/favicon-CMqHECk7.svg" type="image/svg+xml">
   <title>酒店 UPS 工单质检自动化 | 李聪</title>
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="/assets/script-CgPgJB0-.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/script-CiKt0f8q.css">
+  <link rel="stylesheet" crossorigin href="/assets/quality-qGZjBfB1.css">
 </head>
-<body class="case-body">
+<body class="case-body quality-case-body">
   <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header">
     <a class="wordmark" href="../index.html">李聪</a>
@@ -22,79 +24,124 @@
   <main class="case-main" id="main">
     <section class="case-hero">
       <div class="case-hero-copy reveal">
-        <p class="eyebrow">AI 质检 / 规则治理</p>
+        <p class="eyebrow">去哪儿旅行 / AI QUALITY</p>
         <h1>酒店 UPS<br>工单质检自动化</h1>
-        <p>把人工质检拆解为多源信息聚合、AI 五级判断和结果输出链路。</p>
+        <p>把分散记录组织成可复核、可持续调优的五级智能质检链路。</p>
       </div>
       <div class="case-highlight reveal" data-reveal-delay="1">
-        <strong>19% → 75%</strong>
-        <span>三轮评测，当前五级组合准确率 75%</span>
+        <strong>19% → 60% <span class="quality-target">→ 90%</span></strong>
+        <span>首阶段已达 60%，继续向 90% 的上线标准迭代</span>
       </div>
     </section>
 
     <div class="case-meta-strip reveal">
       <p><span>公司</span><strong>携程集团｜去哪儿旅行</strong></p>
       <p><span>角色</span><strong>AI 产品经理（B 端）</strong></p>
-      <p><span>项目阶段</span><strong>效果迭代中</strong></p>
+      <p><span>负责范围</span><strong>独立负责酒店业务线</strong></p>
     </div>
 
+    <figure class="case-media reveal">
+      <img
+        src="/assets/project-quality-3d-Bu5_oXio.jpg"
+        alt="抽象 3D 概念视觉，多源信息依次经过五级处理节点并汇聚为质检结果"
+        width="1587"
+        height="991"
+        fetchpriority="high"
+      >
+      <figcaption>概念视觉：多源服务记录经过五级判断，形成可复核的质检结果。</figcaption>
+    </figure>
+
     <figure class="case-process reveal" aria-labelledby="quality-flow-title">
-      <figcaption id="quality-flow-title"><strong>从分散记录，到可复核的质检结果</strong><span>基于项目方案重绘的整体链路</span></figcaption>
+      <figcaption id="quality-flow-title">
+        <strong>从人工还原，到可持续调优的智能质检</strong>
+        <span>基于项目方案重绘的整体链路</span>
+      </figcaption>
       <ol class="case-flow">
-        <li><span>01</span><strong>聚合业务记录</strong><p>汇集工单与服务过程信息。</p></li>
-        <li><span>02</span><strong>组织 Context Pack</strong><p>梳理输入范围与判断证据。</p></li>
-        <li><span>03</span><strong>AI 五级判断</strong><p>按人工判断顺序执行分层质检。</p></li>
-        <li><span>04</span><strong>映射与输出</strong><p>形成可解释、可复核的质检结果。</p></li>
+        <li><span>规则</span><strong>拆解人工流程</strong><p>明确模型输入、判断逻辑、业务规则和输出标准。</p></li>
+        <li><span>聚合</span><strong>组织 Context Pack</strong><p>自动取数，汇集工单、订单、沟通、评价和履约信息。</p></li>
+        <li><span>判断</span><strong>执行五级质检</strong><p>完成 AI 判断与结果输出。</p></li>
+        <li><span>调优</span><strong>金标评测与复测</strong><p>诊断偏差、调整策略，再用人工金标验证。</p></li>
       </ol>
-      <p class="case-flow-note">迭代依据：人工金标、Bad Case 复盘与 14 类一级场景规则。</p>
+      <p class="case-flow-note">当前链路已跑通，项目进入效果调优阶段。</p>
     </figure>
 
     <section class="case-section reveal">
-      <h2>问题背景</h2>
+      <h2>一条工单，人工质检约 40 分钟</h2>
       <div class="case-content">
-        <p>UPS 工单依赖质检员逐单查看分散记录，人工还原完整服务过程后再做判断。全量覆盖成本高，规则也容易因理解不同产生偏差。</p>
-        <h3>关键难点</h3>
+        <p>酒店 UPS 工单用于识别用户在酒店服务中不满意的原因。质检员需要跨模块查找工单、订单、沟通、评价和履约信息，还原完整服务过程，再按照五级规则完成判断。</p>
+        <h3>核心问题</h3>
         <ul>
-          <li>输入信息分散在 IUCP 等多个业务记录中。</li>
-          <li>不同场景存在适用、排除和冲突规则。</li>
-          <li>模型结果需要能被质检员解释和复核。</li>
+          <li>单条工单约耗时 40 分钟，人工成本高，难以扩大质检覆盖。</li>
+          <li>多源信息相互关联，需要先还原完整服务过程。</li>
+          <li>复杂场景的判断边界需要统一，避免规则理解不一致。</li>
         </ul>
       </div>
     </section>
 
     <section class="case-section reveal">
-      <h2>我的工作</h2>
+      <h2>我负责把人工判断变成智能链路</h2>
       <div class="case-content">
-        <p>我独立推进酒店线，把质检员的人工判断过程转成 Context Pack 和 AI 分层质检链路，并协同研发推进生产接入。</p>
-        <ol>
-          <li>梳理分散记录、模型输入范围和人工判断顺序。</li>
-          <li>设计自动取数、AI 五级判断、层级映射与结果输出链路。</li>
-          <li>结合人工金标和 Bad Case 补齐判断证据，统一 14 类一级场景规则。</li>
-        </ol>
+        <p>我独立负责酒店业务线，从业务流程、智能链路到效果调优全程推进，并协同业务与研发跑通自动取数、AI 判断和结果输出链路。</p>
+        <h3>梳理业务流程</h3>
+        <p>协同业务拆解人工质检过程，明确模型输入、五级质检的判断逻辑与规则，以及结果输出标准。</p>
+        <h3>打通智能链路</h3>
+        <p>设计聚合工单、订单、沟通、评价和履约信息的 Context Pack，协同研发跑通自动取数、AI 判断与结果输出。</p>
+        <h3>建立调优机制</h3>
+        <p>以人工质检结果为金标，通过效果评估、问题诊断和复测验证，持续推动准确率提升。</p>
       </div>
     </section>
 
-    <section class="case-section reveal">
-      <h2>关键方案</h2>
-      <div class="case-content">
-        <h3>先组织证据，再分层判断</h3>
-        <p>服务记录分散，场景规则又存在适用、排除和冲突关系。我将信息聚合与判断步骤拆开：先用 Context Pack 组织输入，再通过五级链路保留人工判断顺序。</p>
-        <h3>把错误反馈转成规则调整</h3>
-        <p>基于 500 条人工金标，结合 Bad Case 与金标 Diff 梳理错误来源：工程架构、上下文、判断逻辑、业务规则与金标一致性。再统一 14 类一级场景边界，进入下一轮验证。</p>
+    <section class="quality-tuning reveal">
+      <header class="quality-section-heading">
+        <h2>先解决共性问题，再追踪单条偏差</h2>
+        <p>先定位影响多个工单的共性问题，再借助日志回溯单条工单的完整处理链路。</p>
+      </header>
+
+      <div class="quality-tuning-grid">
+        <article>
+          <header>
+            <h3>共性问题治理</h3>
+            <strong>19% → 60%</strong>
+          </header>
+          <p>初始准确率较低时，我从工程架构、判断逻辑和业务规则三个层面拆解错误，优先解决会影响多个工单的共性问题。</p>
+          <dl>
+            <div><dt>工程架构</dt><dd>补齐关键证据。</dd></div>
+            <div><dt>判断逻辑</dt><dd>检查判断顺序和证据使用方式。</dd></div>
+            <div><dt>业务规则</dt><dd>梳理复杂场景的规则边界。</dd></div>
+          </dl>
+        </article>
+
+        <article class="quality-tuning-trace">
+          <header>
+            <h3>单条链路追踪</h3>
+            <strong>单条偏差可定位</strong>
+          </header>
+          <p>当整体准确率提升放缓后，我推动增加关键节点日志打点，定位每条工单的具体偏差。</p>
+          <ol class="quality-debug-loop" role="list">
+            <li><strong>记录关键节点</strong><span>保留单条工单的完整处理轨迹。</span></li>
+            <li><strong>定位具体偏差</strong><span>对照人工金标找出问题环节。</span></li>
+            <li><strong>设计调优策略</strong><span>分别处理上下文、逻辑或规则问题。</span></li>
+            <li><strong>回到金标复测</strong><span>验证调优策略是否有效。</span></li>
+          </ol>
+        </article>
       </div>
     </section>
 
-    <section class="case-section reveal">
-      <h2>迭代结果</h2>
-      <div class="case-content">
-        <ol class="case-iterations" aria-label="三轮测试准确率">
-          <li><span>第一轮</span><strong>19%</strong></li>
-          <li><span>第二轮</span><strong>60%</strong></li>
-          <li><span>第三轮</span><strong>75%</strong></li>
-        </ol>
-        <p>评测采用五级组合准确率：五级判断中任一级出错，该条即判为错误。三轮结果为 19%、60%、75%；90% 是后续上线目标，尚未达成。</p>
-        <h3>我学到的</h3>
-        <p>质检自动化不是单纯调 Prompt。高质量的 Context Pack、规则边界、金标口径和 Bad Case 复盘共同决定模型上限。</p>
+    <section class="quality-handoff reveal">
+      <div>
+        <h2>把调优方法沉淀为 Skill</h2>
+        <p>验证方法有效后，我将规则补齐、日志查看和差错分析沉淀为 Skill，支持业务接手后的持续调优。</p>
+      </div>
+
+      <dl class="quality-skill-list">
+        <div><dt>规则补齐</dt><dd>整理并补齐业务规则与场景边界。</dd></div>
+        <div><dt>日志查看</dt><dd>统一关键节点和单条链路的追踪方式。</dd></div>
+        <div><dt>差错分析</dt><dd>对照人工金标定位偏差，并验证调优策略。</dd></div>
+      </dl>
+
+      <div class="quality-status">
+        <span>当前进展</span>
+        <p>自动取数、AI 判断与结果输出链路已跑通。项目仍在持续调优，90% 为五级组合准确率的上线标准。</p>
       </div>
     </section>
 
