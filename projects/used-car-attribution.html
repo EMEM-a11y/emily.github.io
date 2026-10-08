@@ -3,16 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="二手车收车侧 AI 智能归因：完成三级标签、500+ 工单验收与 CRM 线上闭环，并规划从事后复盘走向过程干预。">
+  <meta name="description" content="二手车收车侧 AI 战败归因：为定位车辆流失原因，搭建三级标签体系与 Coze 批量归因流程。我负责规则设计、评测调优，并推动结果接入数据集，支持业务复盘。">
   <meta name="theme-color" content="#f4eff7">
   <link rel="icon" href="/assets/favicon-CMqHECk7.svg" type="image/svg+xml">
-  <title>二手车收车侧 AI 智能归因 | 李聪</title>
-  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="/assets/script-CgPgJB0-.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/script-CiKt0f8q.css">
-  <link rel="stylesheet" crossorigin href="/assets/attribution-CQZaeAE1.css">
+  <title>二手车收车侧 AI 战败归因 | 李聪</title>
+  <link rel="stylesheet" crossorigin href="/assets/case-theme-BmLXJaZI.css">
 </head>
-<body class="case-body attribution-case-body">
+<body class="case-body case-brief">
   <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header">
     <a class="wordmark" href="../index.html">李聪</a>
@@ -23,171 +20,32 @@
 
   <main class="case-main" id="main">
     <section class="case-hero">
-      <div class="case-hero-copy reveal">
+      <div class="case-hero-copy">
         <p class="eyebrow">懂车帝 / AI ATTRIBUTION</p>
-        <h1>二手车收车侧<br>AI 智能归因</h1>
-        <p>一期完成结构化归因与线上闭环，二期从事后复盘走向过程干预。</p>
+        <h1>二手车收车侧 AI 战败归因</h1>
+        <p class="case-hero-summary">为定位车辆流失原因，搭建三级标签体系与 Coze 批量归因流程。我负责规则设计、评测调优，并推动结果接入数据集，支持业务复盘。</p>
       </div>
-      <div class="case-highlight reveal" data-reveal-delay="1">
+      <div class="case-highlight">
         <strong>95%</strong>
-        <span>500+ 条战败工单验收中，AI 结果与人工判断一致率</span>
+        <span>500 余条工单人机判断一致率</span>
+        <p>单条归因由人工约 20 分钟缩短至模型约 3 分钟。</p>
       </div>
     </section>
 
-    <div class="case-meta-strip reveal">
-      <p><span>公司</span><strong>字节跳动｜懂车帝</strong></p>
+    <div class="case-meta-strip">
       <p><span>角色</span><strong>B 端产品经理</strong></p>
-      <p><span>项目阶段</span><strong>一期已完成｜二期规划中</strong></p>
+      <p><span>负责范围</span><strong>标签体系与归因工作流</strong></p>
+      <p><span>项目进展</span><strong>结合收车漏斗识别重复线索、跟进不及时和价格不匹配等问题，为分环节优化提供依据。</strong></p>
     </div>
 
-    <figure class="case-media attribution-media reveal">
-      <img
-        src="/assets/project-attribution-3d-B3mqq23R.jpg"
-        alt="抽象 3D 概念视觉，多源业务信息汇聚后被识别并输出为结构化归因结果"
-        width="1587"
-        height="991"
-        fetchpriority="high"
-      >
-      <figcaption>概念视觉：多源过程信息经过归因判断，沉淀为可复核的结构化数据。</figcaption>
+    <figure class="case-media">
+      <img src="/assets/project-attribution-3d-B3mqq23R.jpg" alt="二手车收车侧 AI 战败归因的 3D 概念视觉">
     </figure>
-
-    <section class="attribution-roadmap reveal" aria-labelledby="roadmap-title">
-      <header class="attribution-section-heading">
-        <h2 id="roadmap-title">先完成结构化归因，再建设过程干预</h2>
-        <p>一期解决战败后如何统一解释原因，二期再把沉淀的数据转化为跟进过程中的判断与行动支持。</p>
-      </header>
-
-      <div class="attribution-roadmap-track">
-        <article class="attribution-roadmap-delivered">
-          <span>一期已完成</span>
-          <h3>解释为什么战败</h3>
-          <p>建立三级标签与 AI 归因链路，接入 CRM，形成自动归因、业务复核和数据回流的线上流程。</p>
-        </article>
-        <div class="attribution-roadmap-bridge">
-          <span>结构化战败数据</span>
-          <strong aria-hidden="true">→</strong>
-        </div>
-        <article class="attribution-roadmap-planned">
-          <span>二期规划中</span>
-          <h3>在战败前支持干预</h3>
-          <p>基于一期发现的问题，规划客户理解、跟进诊断、风险提醒和策略推荐能力。</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="case-section reveal">
-      <h2>战败发生在链路不同节点</h2>
-      <div class="case-content">
-        <p>二手车收车链路较长，战败可能发生在不同环节。原流程主要依赖业务人员手工填写原因，判断较为主观，标签口径也不统一，难以支撑规模化复盘。</p>
-        <h3>为什么分两期推进</h3>
-        <p>一期先沉淀结构化战败数据，为工单复盘建立统一基础；二期再基于数据中发现的问题，探索如何把事后原因分析前移到跟进过程。</p>
-      </div>
-    </section>
-
-    <section class="case-section reveal">
-      <h2>我负责并完成一期建设</h2>
-      <div class="case-content">
-        <h3>建立归因标准</h3>
-        <p>梳理收车链路及各阶段的战败节点，设计三级归因标签体系，明确标签定义、判断边界和所需业务证据。</p>
-        <h3>完成离线验证与调优</h3>
-        <p>搭建数据聚合、原因识别、标签归因和结果沉淀链路，联合业务复核工单。通过分析 Bad Case 持续优化标签边界与判断逻辑，并通过 Prompt Engineering 将规则落实到模型指令中。</p>
-        <h3>推动自动化与线上接入</h3>
-        <p>将归因流程部署到 Coze 工作流并对接数仓，进一步接入 CRM。协同 CRM 产品、研发和数仓，形成自动归因、业务复核和数据回流的线上流程。</p>
-      </div>
-    </section>
-
-    <figure class="case-process reveal" aria-labelledby="attribution-flow-title">
-      <figcaption id="attribution-flow-title">
-        <strong>从战败触发，到归因结果回流</strong>
-        <span>一期已完成的线上链路</span>
-      </figcaption>
-      <ol class="case-flow" role="list">
-        <li><span>聚合</span><strong>数据聚合</strong><p>汇集收车链路中的多源业务信息。</p></li>
-        <li><span>识别</span><strong>原因识别</strong><p>依据过程证据判断导致战败的原因。</p></li>
-        <li><span>归因</span><strong>标签归因</strong><p>按照统一边界输出三级归因标签。</p></li>
-        <li><span>闭环</span><strong>复核与回流</strong><p>在 CRM 中完成业务复核与结果回写。</p></li>
-      </ol>
-      <p class="case-flow-note">接入过程覆盖任务触发、数据准入、结果回写、业务复核和异常重试等 10 余项规则。</p>
-    </figure>
-
-    <section class="case-section reveal">
-      <h2>把业务标准写进 Prompt 和 Workflow</h2>
-      <div class="case-content">
-        <p>调优并不只是在 Prompt 中增加描述。我先通过 Bad Case 找到标签边界和判断逻辑的问题，再把已确认的规则转成模型可以执行的判断要求。</p>
-        <div class="case-rule">
-          <h3>规则节选：回溯导致流失的原因</h3>
-          <p>如果员工跟进断档在先，并导致客户在等待期间将车售出，归因为“收车服务体验不足 / 跟进不及时”。“已出售”是最终状态，不能覆盖前面的服务问题。</p>
-          <ol>
-            <li>按时间戳整理跨渠道沟通记录。</li>
-            <li>依据原文证据，选择一个最贴近的原因。</li>
-            <li>输出归因说明，并附支持判断的沟通原文。</li>
-          </ol>
-          <p class="case-rule-source">依据原始项目规则整理，用于展示判断逻辑。</p>
-        </div>
-        <h3>让结果进入原有业务流程</h3>
-        <p>围绕任务触发、数据准入、结果回写、业务复核和异常重试明确产品规则，使 AI 结果能够被确认、修正并继续回流。</p>
-      </div>
-    </section>
-
-    <section class="attribution-results reveal" aria-labelledby="results-title">
-      <header class="attribution-section-heading">
-        <h2 id="results-title">一期验收与上线结果</h2>
-        <p>同时验证模型判断、生成效率和线上闭环，避免只用单一准确率评价项目。</p>
-      </header>
-
-      <dl class="attribution-metrics">
-        <div><dt>验收样本</dt><dd>500+<span>条战败工单</span></dd></div>
-        <div><dt>判断效果</dt><dd>95%<span>AI 与人工判断一致率</span></dd></div>
-        <div><dt>生成速度</dt><dd>约 1 分钟<span>生成待确认归因结果</span></dd></div>
-      </dl>
-
-      <div class="attribution-results-note">
-        <p>原先人工复盘单个工单约需 20 分钟。上线后，系统在战败触发后约 1 分钟生成待确认结果，再由业务完成复核。</p>
-        <p>归因结果沉淀为结构化战败数据，可用于观察月度战败分布、识别可干预的流失问题，并为二期能力选择提供依据。</p>
-      </div>
-    </section>
-
-    <section class="attribution-next reveal" aria-labelledby="next-title">
-      <header class="attribution-section-heading">
-        <h2 id="next-title">二期产品思考：从解释战败到提前干预</h2>
-        <p>一期回答“为什么流失”，二期规划把高频且可干预的问题前移，在跟进过程中逐步提供判断与行动支持。</p>
-      </header>
-
-      <div class="attribution-next-source">
-        <span>一期提供的数据基础</span>
-        <strong>结构化战败数据与月度战败分布</strong>
-      </div>
-
-      <ol class="attribution-capability-chain" role="list">
-        <li>
-          <h3>客户理解</h3>
-          <p>从已有业务信息中提炼客户诉求与当前状态，为后续判断建立上下文。</p>
-        </li>
-        <li>
-          <h3>跟进诊断</h3>
-          <p>结合客户状态与跟进过程，识别当前跟进中可能存在的问题。</p>
-        </li>
-        <li>
-          <h3>风险提醒</h3>
-          <p>在战败发生前暴露值得关注的风险，提示业务优先处理。</p>
-        </li>
-        <li>
-          <h3>策略推荐</h3>
-          <p>基于客户理解与风险信号，为业务下一步行动提供参考。</p>
-        </li>
-      </ol>
-
-      <div class="attribution-priority">
-        <h3>建设顺序由一期数据决定</h3>
-        <p>通过分析月度战败分布，先识别可干预的流失问题，再测算潜在的转化改善空间，以此判断二期能力的建设优先级，而不是同时堆叠所有功能。</p>
-      </div>
-    </section>
 
     <nav class="case-next" aria-label="项目切换">
-      <a href="hotel-ups-quality.html">上一个：酒店 UPS 工单质检</a>
-      <a href="job-search-assistant.html">下一个：求职小助手</a>
+      <a href="hotel-ups-quality.html">上一个项目</a>
+      <a href="follow-up-task-optimization.html">下一个项目</a>
     </nav>
   </main>
-
 </body>
 </html>

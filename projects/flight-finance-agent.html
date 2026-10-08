@@ -3,16 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="国际机票财务月报 Agent：固定脚本自动出报、ReAct 自主分析、主分析与复核双 Agent 协作，以及有限补查和结论溯源。李聪个人作品集。">
+  <meta name="description" content="国际机票财务月报 Agent：将人工跨表出报改为自动化流程，并基于 QNova 支持指标查询与下钻分析。我负责口径梳理、方案设计、验数和业务交付。">
   <meta name="theme-color" content="#f4eff7">
   <link rel="icon" href="/assets/favicon-CMqHECk7.svg" type="image/svg+xml">
   <title>国际机票财务月报 Agent | 李聪</title>
-  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="/assets/script-CgPgJB0-.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/script-CiKt0f8q.css">
-  <link rel="stylesheet" crossorigin href="/assets/finance-Bba34B85.css">
+  <link rel="stylesheet" crossorigin href="/assets/case-theme-BmLXJaZI.css">
 </head>
-<body class="case-body finance-case-body">
+<body class="case-body case-brief">
   <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header">
     <a class="wordmark" href="../index.html">李聪</a>
@@ -21,152 +18,34 @@
     </div>
   </header>
 
-  <main class="finance-case-main" id="main">
-    <section class="finance-hero">
-      <div class="finance-hero-copy reveal">
-        <p class="finance-kicker">去哪儿旅行 / AI PRODUCT</p>
-        <h1>国际机票<br>财务月报 Agent</h1>
-        <p class="finance-hero-intro">先用固定脚本完成月报出报，再通过双 Agent 协作实现指标分析、复核补查与结论溯源。</p>
+  <main class="case-main" id="main">
+    <section class="case-hero">
+      <div class="case-hero-copy">
+        <p class="eyebrow">去哪儿旅行 / AI PRODUCT</p>
+        <h1>国际机票财务月报 Agent</h1>
+        <p class="case-hero-summary">将人工跨表出报改为自动化流程，并基于 QNova 支持指标查询与下钻分析。我负责口径梳理、方案设计、验数和业务交付。</p>
       </div>
-
-      <figure class="finance-hero-media reveal" data-reveal-delay="1">
-        <div class="finance-report-window">
-          <img src="/assets/report-output-D33V-n4W.jpg" alt="脱敏后的国际机票月报结果与差异校验截图">
-        </div>
-        <figcaption>月报产出：主站与海外站结果及差异校验（已脱敏）。</figcaption>
-      </figure>
-    </section>
-
-    <section class="finance-outcomes reveal" aria-label="固定月报已交付结果">
-      <article class="finance-outcome finance-outcome-primary">
-        <span>固定月报出报效率</span>
-        <strong>1 至 2 天<br>缩短到约 10 分钟</strong>
-      </article>
-      <article class="finance-outcome">
-        <span>已核验的固定月报取数范围</span>
-        <strong>连续 4 个月<br>准确率 100%</strong>
-      </article>
-      <article class="finance-outcome">
-        <span>固定出报方案复用</span>
-        <strong>国内机票正在复用<br>整套出报链路</strong>
-      </article>
-    </section>
-
-    <section class="finance-decision reveal">
-      <header class="finance-section-heading">
-        <h2>两阶段交付，从出报到分析。</h2>
-        <p>先减轻财务的出报压力，再支持对指标变化的进一步分析。</p>
-      </header>
-      <div class="finance-dual-track finance-delivery-tracks">
-        <article class="finance-track finance-track-fixed">
-          <div class="finance-track-heading">
-            <span>第一阶段 / 固定出报</span>
-            <h3>脚本保障稳定出报</h3>
-            <p>模型串联工具链，固定 SQL 与脚本执行取数、计算和校验。</p>
-          </div>
-          <ol class="finance-track-steps">
-            <li>参数输入</li>
-            <li>取数与计算</li>
-            <li>回填与校验</li>
-            <li>Excel 月报</li>
-          </ol>
-        </article>
-        <article class="finance-track finance-track-dynamic">
-          <div class="finance-track-heading">
-            <span>第二阶段 / 动态分析</span>
-            <h3>围绕指标自主分析</h3>
-            <p>根据问题与中间结果选择分析维度，通过复核完善结论。</p>
-          </div>
-          <ol class="finance-track-steps">
-            <li>财务提问</li>
-            <li>自主分析</li>
-            <li>复核补查</li>
-            <li>结论与依据</li>
-          </ol>
-        </article>
+      <div class="case-highlight">
+        <strong>约 10 分钟</strong>
+        <span>单次月报出报</span>
+        <p>单次成本低于 1 元，财务已自主完成 6、7 月出报与分析。</p>
       </div>
     </section>
 
-    <section class="finance-analysis-section reveal" id="dynamic-analysis" aria-labelledby="dynamic-analysis-title">
-      <header class="finance-section-heading">
-        <h2 id="dynamic-analysis-title">双 Agent 协作，形成分析闭环。</h2>
-        <p>将关键追问纳入内部复核，让结论在交付前得到检查。</p>
-      </header>
-      <figure class="finance-agent-diagram" aria-label="主分析与复核协作：分析、复核、有限补查及结果交付">
-        <div class="finance-agent-entry"><strong>财务问题 + 月报上下文</strong></div>
-        <div class="finance-down-arrow" aria-hidden="true">↓</div>
-        <div class="finance-agent-pair">
-          <article class="finance-agent-node">
-            <h3>主分析 Agent</h3>
-            <p>ReAct 自主分析</p>
-            <ol class="finance-react-steps">
-              <li>规划分析方向</li>
-              <li>调用取数与计算工具</li>
-              <li>观察结果，调整与下钻</li>
-            </ol>
-            <strong class="finance-node-output">形成结论与依据</strong>
-          </article>
-          <span class="finance-agent-arrow" aria-hidden="true">→</span>
-          <article class="finance-agent-node">
-            <h3>复核 Agent</h3>
-            <p>对照业务要求检查</p>
-            <ul class="finance-review-points">
-              <li>是否回答核心问题</li>
-              <li>分析是否完整</li>
-              <li>结论是否有依据</li>
-            </ul>
-            <strong class="finance-node-output">通过或提出补查意见</strong>
-          </article>
-        </div>
-        <div class="finance-review-feedback"><span aria-hidden="true">↶</span><div><strong>发现缺口，返回主分析 Agent</strong><p>有限补查，补全证据后再次复核。</p></div></div>
-        <div class="finance-review-exits">
-          <div><span>复核通过</span><strong>交付结论与依据</strong></div>
-          <div><span>仍有证据缺口</span><strong>保留待确认事项</strong></div>
-        </div>
-      </figure>
-    </section>
+    <div class="case-meta-strip">
+      <p><span>角色</span><strong>AI 产品经理（B 端）</strong></p>
+      <p><span>负责范围</span><strong>固定出报与动态分析</strong></p>
+      <p><span>项目进展</span><strong>4 个月历史月报核验结果与财务基准一致；方案已被国内机票复用，正在适配取数口径。</strong></p>
+    </div>
 
-    <section class="finance-analysis-section reveal" id="conclusion-evidence" aria-labelledby="conclusion-evidence-title">
-      <header class="finance-section-heading">
-        <h2 id="conclusion-evidence-title">从结论，找到依据。</h2>
-        <p>财务在月报页面点击“查看依据”，即可追溯分析结论。</p>
-      </header>
-      <ol class="finance-evidence-chain" aria-label="结论关联来源口径、数据计算与复核记录">
-        <li><strong>分析结论</strong><span>指标变化与解释</span></li>
-        <li><strong>来源与口径</strong><span>数据范围与定义</span></li>
-        <li><strong>数据与计算</strong><span>查询结果与依据</span></li>
-        <li><strong>复核记录</strong><span>补查与检查结果</span></li>
-      </ol>
-    </section>
+    <figure class="case-media">
+      <img src="/assets/project-finance-real-cover-CCWmsDPw.jpg" alt="机场办公室中核对财务月报与数据看板的写实工作场景">
+    </figure>
 
-    <section class="finance-ownership reveal">
-      <header class="finance-section-heading">
-        <h2>我负责的核心工作。</h2>
-      </header>
-      <div class="finance-ownership-grid">
-        <article class="finance-ownership-main">
-          <span>业务与工具</span>
-          <h3>把财务口径转成可执行规则。</h3>
-          <p>梳理指标口径，设计提示词，编写取数、计算与校验逻辑。</p>
-        </article>
-        <article>
-          <span>协作与溯源</span>
-          <h3>搭建动态分析闭环。</h3>
-          <p>基于 QNova 搭建整体框架，编排主分析与复核流程，关联结论依据。</p>
-        </article>
-        <article>
-          <span>验收与交付</span>
-          <h3>推动财务自主使用。</h3>
-          <p>完成数据验收、合规接入与业务培训，推进两阶段交付。</p>
-        </article>
-      </div>
-    </section>
-
-    <nav class="finance-case-next" aria-label="项目切换">
+    <nav class="case-next" aria-label="项目切换">
       <a href="../index.html#projects">返回项目列表</a>
-      <a href="hotel-ups-quality.html">下一个：酒店 UPS 工单质检</a>
+      <a href="hotel-ups-quality.html">下一个项目</a>
     </nav>
   </main>
-
 </body>
 </html>
